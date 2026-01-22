@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bank Account</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: whitesmoke;
+        }
+
+        .box {
+            width: 300px;
+            margin: 50px auto;
+            border: 1px solid #ccc;
+            padding: 15px;
+            text-align: center;
+            background-color: white;
+        }
+
+        input {
+            width: 90%;
+            padding: 8px;
+            margin: 10px 0;
+        }
+
+        button {
+            padding: 8px 15px;
+            margin: 5px;
+            background-color: green;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="box">
+        <h2>Bank Account</h2>
+        <p>Balance: ₹<span id="balance">1000</span></p>
+
+        <input type="number" id="amount" placeholder="Enter your amount">
+
+        <button onclick="deposit()">Deposit</button>
+        <button onclick="withdraw()">Withdraw</button>
+    </div>
+
+    <script>
+        let balance =1000;
+
+        function deposit() {
+            let amount = Number(document.getElementById("amount").value);
+
+            if (amount > 0) {
+                balance += amount;
+                document.getElementById("balance").innerText = balance;
+            }
+        }
+
+        function withdraw() {
+            let amount = Number(document.getElementById("amount").value);
+
+            if (amount <= balance && amount > 0) {
+                balance -= amount;
+                document.getElementById("balance").innerText = balance;
+            } else {
+                alert("Insufficient Balance");
+            }
+        }
+    </script>
+
+</body>
+</html>

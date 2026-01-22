@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration Form</title>
+</head>
+<style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+
+        form {
+            width: 300px;
+            margin: 50px auto;
+            padding: 15px;
+            border: 1px solid #ccc;
+        }
+
+        input {
+            width: 90%;
+            padding: 8px;
+            margin-bottom: 10px;
+        }
+
+        button {
+            width: 100%;
+            padding: 8px;
+            background-color: green;
+        }
+    </style>
+
+<body>
+    <form>
+        <h1>Student Registration Form</h1>
+        <input type="text" placeholder="Enter your Name" required  pattern="[A-Za-z ]{2,}">
+        <input type="text" placeholder="Enter your Email" required  pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$">
+        <input type="text" placeholder="Enter your Phone Number" required  pattern="[6-9][0-9]{9}">
+        <button type="submit">Register</button>
+    </form>
+</body>
+</html>

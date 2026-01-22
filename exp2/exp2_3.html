@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SVG Drawing Tool</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        .toolbar {
+            margin-bottom: 10px;
+        }
+
+        svg {
+            width: 100%;
+            height: 60vh;
+            border: 1px solid black;
+            cursor: crosshair;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>SVG Drawing Tool</h1>
+
+    <!-- Toolbar -->
+    <div class="toolbar">
+        Color:
+        <input type="color" id="color" value="#000000">
+        <button onclick="undo()">Undo</button>
+    </div>
+
+    <!-- SVG Canvas -->
+    <svg id="canvas"></svg>
+
+    <script>
+        const svg = document.getElementById("canvas");
+        let drawing = false;
+        let path = null;
+        let color = "#000000";
+
+        // Color change
+        document.getElementById("color").addEventListener("change", (e) => {
+            color = e.target.value;
+        });
+
+        // Start drawing
+        svg.addEventListener("mousedown", (e) => {
+            drawing = true;
+
+            path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+            path.setAttribute("stroke", color);
+            path.setAttribute("stroke-width", 2);
+            path.setAttribute("fill", "none");
+
+            path.setAttribute("d", `M ${e.offsetX} ${e.offsetY}`);
+            svg.appendChild(path);
+        });
+
+        // Draw continuously
+        svg.addEventListener("mousemove", (e) => {
+            if (!drawing) return;
+
+            let d = path.getAttribute("d");
+            path.setAttribute("d", d + ` L ${e.offsetX} ${e.offsetY}`);
+        });
+
+        // Stop drawing
+        svg.addEventListener("mouseup", () => {
+            drawing = false;
+        });
+
+        // Undo last drawing
+        function undo() {
+            if (svg.lastChild) {
+                svg.removeChild(svg.lastChild);
+            }
+        }
+    </script>
+
+</body>
+</html>

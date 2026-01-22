@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Grid Layout with Toggle</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: white;
+            color: black;
+        }
+
+        /* Header */
+        .header {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            padding: 10px;
+            background: #eee;
+        }
+
+        /* Main grid */
+        .main {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            min-height: 100vh;
+        }
+
+        /* Left vertical blue grid */
+        .names {
+            display: grid;
+            gap: 8px;
+            background: blue;
+            color: white;
+            padding: 10px;
+            height: 100%;
+            width: fit-content;
+        }
+
+
+        /* Dark theme */
+        .dark {
+            background: black;
+            color: white;
+        }
+
+        .dark .header {
+            background: #333;
+        }
+
+        .dark .names {
+            background: darkblue;
+        }
+    </style>
+</head>
+
+<body id="body">
+
+    <!-- Header -->
+    <div class="header">
+        <h3>My Heading</h3>
+        <button onclick="toggle()">Toggle Theme</button>
+    </div>
+
+    <!-- Main content -->
+    <div class="main">
+        <div class="names">
+            <h4>Rahul</h4>
+            <h4>Anita</h4>
+            <h4>Vikram</h4>
+            <h4>Sneha</h4>
+        </div>
+        <div></div>
+    </div>
+
+    <script>
+        function toggle() {
+            document.getElementById("body").classList.toggle("dark");
+        }
+    </script>
+
+</body>
+</html>

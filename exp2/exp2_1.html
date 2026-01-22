@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Live Counter</title>
+</head>
+<body>
+
+    <h1>Live Counter</h1>
+
+    <textarea id="textbox" rows="5" cols="40" oninput="countChars()"></textarea>
+
+    
+    <p>Counting: <span id="count">0</span></p>
+
+    <script>
+        function countChars() {
+            let text = document.getElementById("textbox").value;
+            document.getElementById("count").innerText = text.length;
+        }
+    </script>
+
+</body>
+</html>

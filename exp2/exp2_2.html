@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dynamic Product Filter</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        select {
+            padding: 8px;
+            margin-bottom: 20px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .card {
+            padding: 15px;
+            text-align: center;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            background-color: #f5f5f5;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Dynamic Product Filter</h1>
+
+    <!-- Dropdown -->
+    <select id="filter" onchange="filterProducts()">
+        <option value="all">All</option>
+        <option value="electronics">Electronics</option>
+        <option value="clothing">Clothing</option>
+    </select>
+
+    <!-- Products -->
+    <div class="product-grid" id="productGrid"></div>
+
+    <script>
+        // Product data (array)
+        const products = [
+            { name: "Laptop", category: "electronics" },
+            { name: "Mobile", category: "electronics" },
+            { name: "T-Shirt", category: "clothing" },
+            { name: "Jeans", category: "clothing" }
+        ];
+
+        // Display products
+        function showProducts(list) {
+            const grid = document.getElementById("productGrid");
+            grid.innerHTML = "";
+
+            list.forEach(product => {
+                const div = document.createElement("div");
+                div.className = "card";
+                div.innerText = product.name;
+                grid.appendChild(div);
+            });
+        }
+
+        // Filter function
+        function filterProducts() {
+            const value = document.getElementById("filter").value;
+
+            if (value === "all") {
+                showProducts(products);
+            } else {
+                const filtered = products.filter(p => p.category === value);
+                showProducts(filtered);
+            }
+        }
+
+        // Initial load
+        showProducts(products);
+    </script>
+
+</body>
+</html>
